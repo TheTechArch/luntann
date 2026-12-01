@@ -6,6 +6,13 @@
  */
 import { behandlinger, image, isClosed, klinikk, team, type Lang } from './innhold';
 
+/**
+ * Før lansering skal ikke søkemotorer indeksere siden (plassholdere, midlertidig
+ * azurestaticapps.net-adresse). Sett til true når luntann.no er koblet og
+ * plassholderne er erstattet – da fjernes noindex fra alle sider.
+ */
+export const LANSERT = false;
+
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 function tekst(html: string): string {

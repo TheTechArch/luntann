@@ -78,6 +78,7 @@ Hver push til `main` bygges og publiseres av `.github/workflows/publiser.yml`. P
 
 1. I Static Web App-en: **Custom domains → Add**, legg til `luntann.no` og `www.luntann.no`, og følg veiviseren for DNS-oppføringene hos domeneleverandøren.
 2. Når domenet virker: sjekk at `site` i `astro.config.mjs` og adressen i `public/robots.txt` stemmer.
+   Når plassholderne også er erstattet: sett `LANSERT = true` i `src/lib/seo.ts`. Til da har alle sider `noindex`, så søkemotorer ikke tar med den uferdige siden.
 3. `tannlegenedogd.no` kan legges til som ekstra domene på samme app. Alle sider har `rel="canonical"` som peker til `luntann.no`.
 
 ### Gi tannlegene tilgang
@@ -94,6 +95,7 @@ Hver push til `main` bygges og publiseres av `.github/workflows/publiser.yml`. P
 - [ ] Klinikken leser gjennom behandlingsbeskrivelser og pasientinfo.
 - [ ] Bekreft om implantater skal stå med refusjon fra **NAV** eller **HELFO**.
 - [ ] Eget domene og DNS.
+- [ ] Slå på indeksering: `LANSERT = true` i `src/lib/seo.ts`.
 
 ## Personvern og tredjeparter
 

@@ -61,3 +61,4 @@ Push til `main` → GitHub Actions bygger (`npm ci && npm run build`) og sender 
 - Klinikken skal lese gjennom behandlingsbeskrivelser og pasientinfo (skrevet som utkast).
 - Avklare om implantatrefusjon skal stå som NAV eller HELFO.
 - Domene `luntann.no` i Azure, og hva som skjer med `tannlegenedogd.no`.
+- Siden har `noindex` til lansering. Sett `LANSERT = true` i `src/lib/seo.ts` når domenet virker og plassholderne er erstattet.

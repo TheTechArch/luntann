@@ -6,7 +6,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { routes, ui, type PageKey } from '../i18n';
 import { image, type Lang } from '../lib/innhold';
-import { klinikkSchema, standardBeskrivelse } from '../lib/seo';
+import { LANSERT, klinikkSchema, standardBeskrivelse } from '../lib/seo';
 
 interface Props {
   lang: Lang;
@@ -33,7 +33,7 @@ const schema = JSON.stringify(klinikkSchema(lang, site, routes.home[lang])).repl
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || !LANSERT) && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="nb" href={new URL(routes[page].no, site)} />
     <link rel="alternate" hreflang="en" href={new URL(routes[page].en, site)} />
