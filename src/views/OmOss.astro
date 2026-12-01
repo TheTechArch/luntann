@@ -1,4 +1,5 @@
 ---
+import { beskrivelse } from '../lib/seo';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { ui } from '../i18n';
@@ -10,7 +11,7 @@ const o = omOss(lang);
 const people = team(lang);
 const photo = image('om-oss');
 ---
-<Base lang={lang} page="about" title={t.nav.about}>
+<Base lang={lang} page="about" title={t.nav.about} description={beskrivelse(lang, o.lead)}>
   <PageHero lang={lang} page="about" title={o.title} lead={o.lead} />
   {photo && (
     <div class="wrap" style="padding-bottom:40px">

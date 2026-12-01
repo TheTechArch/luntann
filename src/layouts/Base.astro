@@ -5,7 +5,8 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { routes, ui, type PageKey } from '../i18n';
-import type { Lang } from '../lib/innhold';
+import { image, type Lang } from '../lib/innhold';
+import { klinikkSchema, standardBeskrivelse } from '../lib/seo';
 
 interface Props {
   lang: Lang;
@@ -17,10 +18,13 @@ interface Props {
 const { lang, page, title, description, noindex = false } = Astro.props;
 const t = ui[lang];
 const site = Astro.site ?? new URL('https://luntann.no');
-const fullTitle = page === 'home' ? `LUN Tann – ${t.brandSub}` : `${title} – LUN Tann`;
-const desc = description ?? (lang === 'no'
-  ? 'LUN Tann – moderne tannlegepraksis i Majorstuhuset, Oslo. Akuttbehandling i åpningstiden. Ring 22 69 44 00.'
-  : 'LUN Tann – a modern dental practice in Majorstuhuset, Oslo. Emergency treatment during opening hours. Call +47 22 69 44 00.');
+// 404-siden bruker page="home" for menyen, men skal ha sin egen tittel (den har noindex).
+const fullTitle = page === 'home' && !noindex ? `LUN Tann – ${t.brandSub}, Oslo` : `${title} – ${t.titleSuffix}`;
+const desc = description ?? standardBeskrivelse(lang);
+const canonical = new URL(routes[page][lang], site).href;
+const photo = image('klinikk');
+// «<» escapes, så innholdstekst aldri kan avslutte script-taggen.
+const schema = JSON.stringify(klinikkSchema(lang, site, routes.home[lang])).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang={t.htmlLang}>
@@ -30,16 +34,20 @@ const desc = description ?? (lang === 'no'
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="canonical" href={new URL(routes[page][lang], site)} />
+    <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="nb" href={new URL(routes[page].no, site)} />
     <link rel="alternate" hreflang="en" href={new URL(routes[page].en, site)} />
     <link rel="alternate" hreflang="x-default" href={new URL(routes[page].no, site)} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LUN Tann" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:locale" content={lang === 'no' ? 'nb_NO' : 'en_GB'} />
+    {photo && <meta property="og:image" content={new URL(photo, site).href} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#1E5B53" />
+    {!noindex && <script is:inline type="application/ld+json" set:html={schema} />}
   </head>
   <body>
     <a class="skip" href="#innhold">{t.skip}</a>

@@ -19,6 +19,7 @@ innhold/no/*.md         norske tekster: forside, behandlinger, team, om-oss, pri
 innhold/en/*.md         engelske tekster, samme filnavn og struktur
 public/bilder/          klinikk.jpg, om-oss.jpg, team/<navn-slug>.jpg (vises automatisk hvis de finnes)
 src/lib/innhold.ts      leser og tolker markdown (import.meta.glob ?raw + marked)
+src/lib/seo.ts          meta-beskrivelser og schema.org/Dentist (JSON-LD), avledet fra innhold/
 src/i18n.ts             ruter (NO/EN) og faste UI-tekster
 src/views/*.astro       én mal per side, brukt av begge språk (prop lang)
 src/pages/              tynne ruter: / og /en/…

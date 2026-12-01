@@ -102,7 +102,8 @@ p { margin: 0; }
   .nav { order: 3; width: 100%; overflow-x: auto; gap: 20px; padding-bottom: 2px; }
 }
 @media (max-width: 480px) {
-  .call .call-text { display: none; }
+  /* Skjules visuelt, men leses fortsatt opp av skjermlesere. */
+  .call .call-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .call { padding: 0 14px; }
 }
 
@@ -120,6 +121,8 @@ p { margin: 0; }
 .photo .ring { position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; border: 1px solid #b9d1c7; right: -12%; top: -14%; }
 .photo .blob { position: absolute; width: 46%; aspect-ratio: 1; border-radius: 50%; background: #cbddd5; left: -8%; bottom: -10%; }
 .photo .mark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 700; font-size: clamp(64px, 9vw, 120px); color: #b9d1c7; letter-spacing: 0.04em; }
+/* Ren dekor: teksten ligger i CSS, så den ikke regnes som innhold. */
+.photo .mark::before { content: 'LUN'; }
 .today-card { position: absolute; left: -16px; bottom: -24px; background: #fff; border-radius: 20px; padding: 18px 22px; box-shadow: 0 12px 40px rgba(21, 33, 30, 0.12); display: flex; flex-direction: column; gap: 2px; min-width: 220px; }
 .today-card strong { font-family: var(--display); font-size: 24px; font-weight: 600; }
 @media (max-width: 600px) { .today-card { left: 12px; } }

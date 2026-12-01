@@ -14,6 +14,7 @@ innhold/              ← ALT redigerbart innhold (markdown) – det tannlegene 
 public/bilder/        ← bilder (klinikk.jpg, om-oss.jpg, team/<navn>.jpg)
 public/staticwebapp.config.json  ← Azure: omdirigeringer, 404, sikkerhetsheadere
 src/lib/innhold.ts    ← leser og tolker markdown-filene
+src/lib/seo.ts        ← meta-beskrivelser og strukturerte data for søk, hentet fra innhold/
 src/i18n.ts           ← adresser (URL-er) og faste knappetekster på begge språk
 src/views/            ← sidemaler (én per side, brukt av begge språk)
 src/pages/            ← ruter: / og /en/ …

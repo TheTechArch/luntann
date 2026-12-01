@@ -1,4 +1,5 @@
 ---
+import { beskrivelse } from '../lib/seo';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { ui } from '../i18n';
@@ -12,7 +13,7 @@ const hours = hoursGrouped(lang);
 const dirs = s.sections[0];
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(k.address)}`;
 ---
-<Base lang={lang} page="contact" title={t.nav.contact}>
+<Base lang={lang} page="contact" title={t.nav.contact} description={beskrivelse(lang, s.lead)}>
   <PageHero lang={lang} page="contact" title={s.title} lead={s.lead} />
 
   <section class="wrap grid" style="--min:280px;padding-bottom:16px">

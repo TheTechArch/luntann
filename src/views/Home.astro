@@ -1,4 +1,5 @@
 ---
+import { beskrivelse } from '../lib/seo';
 import Base from '../layouts/Base.astro';
 import { routes, ui } from '../i18n';
 import { behandlinger, forside, image, klinikk, team, type Lang } from '../lib/innhold';
@@ -11,7 +12,7 @@ const people = team(lang);
 const k = klinikk();
 const heroPhoto = image('klinikk');
 ---
-<Base lang={lang} page="home" title={f.title}>
+<Base lang={lang} page="home" title={f.title} description={beskrivelse(lang, f.lead)}>
   <section class="wrap row hero">
     <div class="stack" style="--basis:520px;gap:24px">
       <span class="chip">{t.eyebrow}</span>
@@ -27,7 +28,7 @@ const heroPhoto = image('klinikk');
       <div class="photo">
         {heroPhoto
           ? <img src={heroPhoto} alt={lang === 'no' ? 'Klinikken i Majorstuhuset' : 'The clinic in Majorstuhuset'} />
-          : <><span class="ring" aria-hidden="true"></span><span class="blob" aria-hidden="true"></span><span class="mark" aria-hidden="true">LUN</span></>}
+          : <><span class="ring" aria-hidden="true"></span><span class="blob" aria-hidden="true"></span><span class="mark" aria-hidden="true"></span></>}
       </div>
       <div class="today-card">
         <span class="muted" style="font-size:13px;font-weight:500">{t.todayLabel}</span>
