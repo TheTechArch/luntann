@@ -1,0 +1,64 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/instrument-sans';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { routes, ui, type PageKey } from '../i18n';
+import type { Lang } from '../lib/innhold';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+  title: string;
+  description?: string;
+  noindex?: boolean;
+}
+const { lang, page, title, description, noindex = false } = Astro.props;
+const t = ui[lang];
+const site = Astro.site ?? new URL('https://luntann.no');
+const fullTitle = page === 'home' ? `LUN Tann – ${t.brandSub}` : `${title} – LUN Tann`;
+const desc = description ?? (lang === 'no'
+  ? 'LUN Tann – moderne tannlegepraksis i Majorstuhuset, Oslo. Akuttbehandling i åpningstiden. Ring 22 69 44 00.'
+  : 'LUN Tann – a modern dental practice in Majorstuhuset, Oslo. Emergency treatment during opening hours. Call +47 22 69 44 00.');
+---
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={new URL(routes[page][lang], site)} />
+    <link rel="alternate" hreflang="nb" href={new URL(routes[page].no, site)} />
+    <link rel="alternate" hreflang="en" href={new URL(routes[page].en, site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(routes[page].no, site)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:locale" content={lang === 'no' ? 'nb_NO' : 'en_GB'} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#1E5B53" />
+  </head>
+  <body>
+    <a class="skip" href="#innhold">{t.skip}</a>
+    <Header lang={lang} page={page} />
+    <main id="innhold">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script>
+      // Viser dagens åpningstid og markerer dagens rad i tabellen.
+      const day = (new Date().getDay() + 6) % 7; // 0 = mandag
+      document.querySelectorAll<HTMLElement>('[data-today]').forEach((el) => {
+        const hours = JSON.parse(el.dataset.hours || '[]') as string[];
+        const v = hours[day] || '';
+        el.textContent = !v || /^(stengt|closed)$/i.test(v) ? el.dataset.closed || '' : v;
+      });
+      document.querySelectorAll<HTMLElement>('[data-days]').forEach((el) => {
+        if ((el.dataset.days || '').split(',').includes(String(day))) el.classList.add('is-today');
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+---
+import { navOrder, routes, ui } from '../i18n';
+import { hoursGrouped, klinikk, type Lang } from '../lib/innhold';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const k = klinikk();
+const hours = hoursGrouped(lang).filter((h) => !/^(stengt|closed)$/i.test(h.value));
+---
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="footer-cta">
+      <h2 class="h2">{t.ctaTitle}</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn btn-mint" href={k.phoneHref}>{t.call} {k.phone}</a>
+        <a class="btn btn-ghost-mint" href={`mailto:${k.email}`}>{k.email}</a>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <p style="font-family:var(--display);font-weight:700;font-size:20px;color:var(--on-dark);margin-bottom:8px">LUN Tann AS</p>
+        <p>{k.address}<br />{t.floor}</p>
+      </div>
+      <nav aria-label={t.pagesHead}>
+        <h2>{t.pagesHead}</h2>
+        <ul>{navOrder.filter((p) => p !== 'home').map((p) => <li><a href={routes[p][lang]}>{t.nav[p]}</a></li>)}</ul>
+      </nav>
+      <div>
+        <h2>{t.contactHead}</h2>
+        <ul>
+          <li><a href={k.phoneHref}>{k.phone}</a></li>
+          <li><a href={`mailto:${k.email}`}>{k.email}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>{t.hoursHead}</h2>
+        <ul>{hours.map((h) => <li>{h.label} {h.value}</li>)}</ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© LUN Tann AS · {t.brandSub}</span>
+      <span style="display:flex;gap:20px;flex-wrap:wrap">
+        <a href={routes.privacy[lang]}>{t.privacy}</a>
+        <span>{t.payment}</span>
+      </span>
+    </div>
+  </div>
+</footer>

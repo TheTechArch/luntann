@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { ui } from '../i18n';
+import { hoursGrouped, klinikk, side, type Lang } from '../lib/innhold';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const s = side(lang, 'kontakt');
+const k = klinikk();
+const hours = hoursGrouped(lang);
+const dirs = s.sections[0];
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(k.address)}`;
+---
+<Base lang={lang} page="contact" title={t.nav.contact}>
+  <PageHero lang={lang} page="contact" title={s.title} lead={s.lead} />
+
+  <section class="wrap grid" style="--min:280px;padding-bottom:16px">
+    <a class="card" href={k.phoneHref} style="background:var(--accent);color:#fff;text-decoration:none">
+      <span style="font-size:14px;font-weight:600;color:#cfe6de">{t.phoneHead}</span>
+      <span style="font-family:var(--display);font-size:34px;font-weight:600">{k.phone}</span>
+    </a>
+    <a class="card" href={`mailto:${k.email}`} style="text-decoration:none;color:var(--ink)">
+      <span class="muted" style="font-size:14px;font-weight:600">{t.emailHead}</span>
+      <span style="font-family:var(--display);font-size:28px;font-weight:600;color:var(--accent);overflow-wrap:anywhere">{k.email}</span>
+    </a>
+    <div class="card">
+      <span class="muted" style="font-size:14px;font-weight:600">{t.addressHead}</span>
+      <span style="font-family:var(--display);font-size:24px;font-weight:600">{k.address}</span>
+      <span class="muted" style="font-size:15px">{t.floor}</span>
+      <a class="more" href={mapUrl} rel="noopener" target="_blank">{t.mapLink} ↗</a>
+    </div>
+  </section>
+
+  <section class="wrap row" style="gap:16px;padding-bottom:96px">
+    <div class="dark-box stack" style="--basis:380px;gap:14px">
+      <h2 style="font-size:24px">{t.hoursHead}</h2>
+      {hours.map((h) => (
+        <div class="hours-row" data-days={h.days.join(',')}><span>{h.label}</span><span class="t">{h.value}</span></div>
+      ))}
+      <span style="font-size:14px;color:var(--mint);padding-top:4px">{t.emergency}</span>
+    </div>
+    {dirs && (
+      <div class="card" style="--basis:480px;gap:18px;padding:32px">
+        <h2 style="font-size:24px">{dirs.title}</h2>
+        {dirs.items.map((d, n) => (
+          <div style="display:flex;gap:16px;align-items:flex-start">
+            <span class="badge" aria-hidden="true">{n + 1}</span>
+            <div class="stack" style="gap:2px;min-width:0">
+              <strong>{d.label}</strong>
+              <span class="muted" style="font-size:15px">{d.value}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    )}
+  </section>
+</Base>

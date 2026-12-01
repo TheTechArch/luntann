@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { ui } from '../i18n';
+import { image, omOss, team, type Lang } from '../lib/innhold';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const o = omOss(lang);
+const people = team(lang);
+const photo = image('om-oss');
+---
+<Base lang={lang} page="about" title={t.nav.about}>
+  <PageHero lang={lang} page="about" title={o.title} lead={o.lead} />
+  {photo && (
+    <div class="wrap" style="padding-bottom:40px">
+      <div class="photo" style="aspect-ratio:21/9"><img src={photo} alt={lang === 'no' ? 'Fra klinikken' : 'From the clinic'} /></div>
+    </div>
+  )}
+
+  <section class="wrap" style="padding-block:24px 72px">
+    <h2 class="sr-only">{o.valuesTitle}</h2>
+    <div class="grid" style="--min:240px">
+      {o.values.map((v) => (
+        <div class="stat"><strong style="font-size:22px">{v.label}</strong><span>{v.value}</span></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="on-dark">
+    <div class="wrap stack" style="padding-block:88px;gap:40px">
+      <div class="stack" style="gap:10px;max-width:640px">
+        <span class="eyebrow">{t.teamEyebrow}</span>
+        <h2 class="h2">{t.teamTitle}</h2>
+      </div>
+      <div class="grid" style="--min:320px">
+        {people.map((p) => (
+          <article class="person">
+            <div class="portrait" aria-hidden={p.photo ? undefined : 'true'}>
+              {p.photo ? <img src={p.photo} alt={p.name} /> : p.initials}
+            </div>
+            <div class="body">
+              <h3>{p.name}</h3>
+              <span class="role">{p.role}</span>
+              {p.facts.length > 0 && <ul>{p.facts.map((f) => <li set:html={f} />)}</ul>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap row" style="padding-block:88px 96px">
+    <div class="stack" style="--basis:320px;gap:10px">
+      <span class="eyebrow">{o.historyTitle}</span>
+      <h2 class="h2">{lang === 'no' ? 'Over 20 år på Majorstuen' : 'Over 20 years at Majorstuen'}</h2>
+    </div>
+    <ol class="timeline" style="--basis:560px;flex-grow:999">
+      {o.history.map((h) => <li><span class="when">{h.label}</span><span style="color:var(--ink-2)">{h.value}</span></li>)}
+    </ol>
+  </section>
+</Base>

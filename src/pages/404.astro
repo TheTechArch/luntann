@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui } from '../i18n';
+const no = ui.no;
+const en = ui.en;
+---
+<Base lang="no" page="home" title={no.notFoundTitle} noindex>
+  <section class="wrap page-hero" style="padding-block:96px">
+    <h1 class="h1">{no.notFoundTitle}</h1>
+    <p class="lead">{no.notFoundText}</p>
+    <p class="lead" lang="en">{en.notFoundText}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+      <a class="btn btn-primary" href="/">{no.backHome}</a>
+      <a class="btn btn-outline" href="/en/" lang="en">{en.backHome}</a>
+    </div>
+  </section>
+</Base>

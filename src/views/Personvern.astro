@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { ui } from '../i18n';
+import { side, type Lang } from '../lib/innhold';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const s = side(lang, 'personvern');
+---
+<Base lang={lang} page="privacy" title={s.title}>
+  <PageHero lang={lang} page="privacy" title={s.title} lead={s.lead} />
+  <section class="wrap" style="padding-bottom:96px">
+    <article class="card" style="max-width:860px;padding:clamp(28px,4vw,56px);gap:32px">
+      {s.sections.map((sec) => (
+        <section class="stack" style="gap:8px">
+          <h2 style="font-size:23px">{sec.title}</h2>
+          <div class="prose" set:html={sec.html} />
+        </section>
+      ))}
+    </article>
+  </section>
+</Base>

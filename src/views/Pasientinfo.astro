@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { ui } from '../i18n';
+import { klinikk, side, type Lang } from '../lib/innhold';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const s = side(lang, 'pasientinfo');
+const k = klinikk();
+---
+<Base lang={lang} page="info" title={t.nav.info}>
+  <PageHero lang={lang} page="info" title={s.title} lead={s.lead} />
+
+  <section class="wrap" style="padding-bottom:24px">
+    <div class="dark-box row" style="gap:24px;align-items:center;justify-content:space-between">
+      <div class="stack" style="gap:8px">
+        <span class="eyebrow" style="color:var(--mint)">{t.akEyebrow}</span>
+        <h2 style="font-size:clamp(26px,3vw,36px);line-height:1.1">{t.akTitle}</h2>
+        <p style="color:var(--on-dark-muted)">{t.akText}</p>
+      </div>
+      <a class="btn btn-mint" style="flex:0 0 auto;font-size:18px" href={k.phoneHref}>{k.phone}</a>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:96px">
+    <div class="grid" style="--min:320px">
+      {s.sections.map((c, n) => (
+        <article class="card">
+          <span style="font-family:var(--display);font-size:15px;font-weight:600;color:var(--accent)">{String(n + 1).padStart(2, '0')}</span>
+          <h2 style="font-size:23px;line-height:1.2">{c.title}</h2>
+          <div class="prose" style="font-size:16px;color:var(--muted)" set:html={c.html} />
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

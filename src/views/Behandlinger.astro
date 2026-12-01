@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { routes, ui } from '../i18n';
+import { behandlinger, type Lang } from '../lib/innhold';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const b = behandlinger(lang);
+---
+<Base lang={lang} page="treat" title={t.nav.treat}>
+  <PageHero lang={lang} page="treat" title={b.title} lead={b.lead}>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+      {b.groups.map((g) => (
+        <a href={`#${g.id}`} class="btn" style="min-height:44px;padding:0 18px;background:#fff;color:var(--ink);font-weight:500;font-size:15px">{g.title}</a>
+      ))}
+    </div>
+  </PageHero>
+
+  {b.groups.map((g) => (
+    <section id={g.id} class="wrap row" style="padding-block:48px 8px;gap:32px;scroll-margin-top:96px">
+      <div class="stack" style="--basis:260px;gap:10px">
+        <span style="font-family:var(--display);font-size:15px;font-weight:600;color:var(--accent)">{g.num}</span>
+        <h2 style="font-size:32px;line-height:1.1">{g.title}</h2>
+        {g.intro && <div class="prose" set:html={g.intro} />}
+      </div>
+      <div class="grid" style="--basis:640px;flex-grow:999;--min:280px">
+        {g.items.map((it) => (
+          <article class="card">
+            <h3>{it.name}</h3>
+            <div class="prose" style="font-size:15px;color:var(--muted)" set:html={it.html} />
+            {it.price && <span class="meta">{it.price}</span>}
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="wrap" style="padding-block:56px 96px">
+    <div class="tint-box row" style="gap:24px;align-items:center;justify-content:space-between">
+      <div class="stack" style="gap:8px">
+        <h2 style="font-size:28px">{t.anxTitle}</h2>
+        <p style="color:var(--ink-2)">{t.anxText}</p>
+      </div>
+      <a class="btn btn-primary" style="flex:0 0 auto" href={routes.prices[lang]}>{t.seePrices}</a>
+    </div>
+  </section>
+</Base>

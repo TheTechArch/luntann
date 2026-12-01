@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import { routes, ui } from '../i18n';
+import { behandlinger, forside, image, klinikk, team, type Lang } from '../lib/innhold';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const f = forside(lang);
+const b = behandlinger(lang);
+const people = team(lang);
+const k = klinikk();
+const heroPhoto = image('klinikk');
+---
+<Base lang={lang} page="home" title={f.title}>
+  <section class="wrap row hero">
+    <div class="stack" style="--basis:520px;gap:24px">
+      <span class="chip">{t.eyebrow}</span>
+      <h1 class="h1">{f.title}</h1>
+      <div class="lead" set:html={f.lead} />
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+        <a class="btn btn-primary" href={k.phoneHref}>{t.call} {k.phone}</a>
+        <a class="btn btn-outline" href={`mailto:${k.email}`}>{k.email}</a>
+      </div>
+      <p class="muted" style="font-size:15px">{t.emergency}</p>
+    </div>
+    <div class="hero-visual" style="--basis:440px">
+      <div class="photo">
+        {heroPhoto
+          ? <img src={heroPhoto} alt={lang === 'no' ? 'Klinikken i Majorstuhuset' : 'The clinic in Majorstuhuset'} />
+          : <><span class="ring" aria-hidden="true"></span><span class="blob" aria-hidden="true"></span><span class="mark" aria-hidden="true">LUN</span></>}
+      </div>
+      <div class="today-card">
+        <span class="muted" style="font-size:13px;font-weight:500">{t.todayLabel}</span>
+        <strong data-today data-hours={JSON.stringify(k.hours)} data-closed={t.closedToday}>{t.hoursHead}</strong>
+        <span class="muted" style="font-size:14px">{k.address.split(',')[0]} · {lang === 'no' ? '3. etg.' : '3rd floor'}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-block:40px 24px">
+    <div class="grid" style="--min:230px">
+      {f.trust.map((s) => <div class="stat"><strong>{s.label}</strong><span>{s.value}</span></div>)}
+    </div>
+  </section>
+
+  <section class="wrap section stack" style="gap:36px">
+    <div class="row" style="gap:16px;align-items:flex-end;justify-content:space-between">
+      <div class="stack" style="--basis:520px;gap:10px;flex-grow:0;max-width:640px">
+        <span class="eyebrow">{t.nav.treat}</span>
+        <h2 class="h2">{b.title}</h2>
+      </div>
+      <div class="lead" style="--basis:320px;flex-grow:0;max-width:420px;font-size:17px" set:html={b.lead} />
+    </div>
+    <div class="grid" style="--min:270px">
+      {b.groups.map((g) => (
+        <a class="card" href={`${routes.treat[lang]}#${g.id}`} style="text-decoration:none;color:inherit">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span class="badge" aria-hidden="true">{g.num}</span>
+            <h3>{g.title}</h3>
+          </div>
+          <ul class="group-list">{g.items.map((i) => <li>{i.name}</li>)}</ul>
+        </a>
+      ))}
+    </div>
+    <a class="more" href={routes.treat[lang]}>{t.more.treat} →</a>
+  </section>
+
+  <section class="on-dark" style="margin-top:64px">
+    <div class="wrap stack" style="padding-block:96px;gap:48px">
+      <div class="row">
+        <div class="stack" style="gap:14px">
+          <span class="eyebrow">{t.nav.about}</span>
+          <h2 class="h2">{t.teamTitle}</h2>
+        </div>
+        <div class="prose" style="color:var(--on-dark-muted)" set:html={f.about} />
+      </div>
+      <div class="grid" style="--min:340px">
+        {people.map((p) => (
+          <div class="person person-compact">
+            <span class="avatar" aria-hidden="true">{p.photo ? <img src={p.photo} alt="" /> : p.initials}</span>
+            <div class="stack" style="gap:4px;min-width:0">
+              <h3 style="font-size:20px">{p.name}</h3>
+              <span class="role" style="font-size:14px;color:var(--mint);font-weight:600">{p.role}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <a class="more" style="color:var(--mint)" href={routes.about[lang]}>{t.more.about} →</a>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="tint-box row" style="gap:32px;align-items:center;justify-content:space-between">
+      <div class="stack" style="gap:8px">
+        <h2 class="h2" style="font-size:clamp(28px,3vw,38px)">{t.anxTitle}</h2>
+        <p style="color:var(--ink-2)">{t.anxText}</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;flex:0 1 auto">
+        <a class="btn btn-primary" href={routes.prices[lang]}>{t.more.prices}</a>
+        <a class="btn btn-outline" href={routes.info[lang]}>{t.more.info}</a>
+      </div>
+    </div>
+  </section>
+</Base>

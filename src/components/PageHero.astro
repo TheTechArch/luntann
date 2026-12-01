@@ -1,0 +1,15 @@
+---
+import { routes, ui, type PageKey } from '../i18n';
+import type { Lang } from '../lib/innhold';
+interface Props { lang: Lang; page: PageKey; title: string; lead?: string }
+const { lang, page, title, lead } = Astro.props;
+const t = ui[lang];
+---
+<section class="wrap page-hero">
+  <nav class="crumbs" aria-label={t.crumb}>
+    <a href={routes.home[lang]}>{t.nav.home}</a> / <span aria-current="page">{t.nav[page]}</span>
+  </nav>
+  <h1 class="h1" style="max-width:900px">{title}</h1>
+  {lead && <div class="lead" set:html={lead} />}
+  <slot />
+</section>

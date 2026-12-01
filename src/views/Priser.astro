@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { routes, ui } from '../i18n';
+import { priser, type Lang } from '../lib/innhold';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const p = priser(lang);
+---
+<Base lang={lang} page="prices" title={t.nav.prices}>
+  <PageHero lang={lang} page="prices" title={p.title}>
+    <div class="lead price-notes" style="max-width:none" set:html={p.intro} />
+  </PageHero>
+
+  <section class="wrap" style="padding-block:16px 96px">
+    <div class="price-cols">
+      {p.sections.map((s) => (
+        <div class="price-card">
+          <h2>{s.title}</h2>
+          {s.note && <div class="prose" style="font-size:15px;margin-bottom:8px" set:html={s.note} />}
+          {s.rows.length > 0 && (
+            <table>
+              <tbody>
+                {s.rows.map((r) => (
+                  <tr><th scope="row" set:html={r.label} /><td>{r.price}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      ))}
+    </div>
+    <p class="muted" style="margin-top:8px;font-size:15px">
+      <a href={routes.info[lang]}>{t.more.info} →</a>
+    </p>
+  </section>
+</Base>
